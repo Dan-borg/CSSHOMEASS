@@ -1,0 +1,10 @@
+<h2>Record Details</h2>
+
+<div *ngIf="record">
+    <p><strong>Title:</strong> {{ record.title | lowercase }}</p>
+    <p><strong>Customer ID:</strong> {{ record.customerId }}</p>
+    <p><strong>Customer Name:</strong> {{ record.customerLastName }}</p>
+    <p><strong>Format:</strong> {{ record.format }}</p>
+    <p><strong>Genre:</strong> {{ record.genre }}</p>
+    <p><strong>Stock Status:</strong> {{ record.stock | stockStatus }}</p>
+</div>

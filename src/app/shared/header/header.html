@@ -1,0 +1,25 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" routerLink="/login">Music Records</a>
+
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+                <a class="nav-link" routerLink="/login">Login</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" routerLink="/records">Records</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" routerLink="/add">Add Record</a>
+            </li>
+        </ul>
+
+        <span class="navbar-text text-white">
+            {{ auth.isLoggedIn() ? 'Logged in' : 'Not logged in' }}
+
+        </span>
+
+    </div>
+</nav>

@@ -1,0 +1,76 @@
+<h2>Add Record</h2>
+
+<form [formGroup]="recordForm" (ngSubmit)="submit()">
+
+    <div class="mb-3">
+        <label>Record Title</label>
+        <input class="form-control" formControlName="recordTitle" />
+        <div *ngIf="recordForm.controls.recordTitle.invalid && recordForm.controls.recordTitle.touched"
+            class="text-danger">
+            Required
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label>Artist</label>
+        <input class="form-control" formControlName="artist" />
+        <div *ngIf="recordForm.controls.artist.invalid && recordForm.controls.artist.touched" class="text-danger">
+            Required
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label>Customer ID</label>
+        <input class="form-control" formControlName="customerId" />
+        <div *ngIf="recordForm.controls.customerId.invalid && recordForm.controls.customerId.touched"
+            class="text-danger">
+            Must be numeric ending with a letter
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label>Customer Last Name</label>
+        <input class="form-control" formControlName="customerLastName" />
+    </div>
+
+    <div class="mb-3">
+        <label>Contact Number</label>
+        <input class="form-control" formControlName="contactNumber" />
+        <div *ngIf="recordForm.controls.contactNumber.invalid && recordForm.controls.contactNumber.touched"
+            class="text-danger">
+            Minimum 8 digits
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label>Email</label>
+        <input class="form-control" formControlName="email" />
+        <div *ngIf="recordForm.controls.email.invalid && recordForm.controls.email.touched" class="text-danger">
+            Invalid email
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label>Format</label>
+        <select class="form-select" formControlName="format">
+            <option value="">Select</option>
+            <option>Vinyl</option>
+            <option>CD</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Genre</label>
+        <select class="form-select" formControlName="genre">
+            <option value="">Select</option>
+            <option>Rock</option>
+            <option>Jazz</option>
+            <option>Pop</option>
+        </select>
+    </div>
+
+    <button class="btn btn-success" [disabled]="recordForm.invalid">
+        Add Record
+    </button>
+
+</form>

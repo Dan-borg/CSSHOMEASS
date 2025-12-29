@@ -1,0 +1,48 @@
+<h2>Records List</h2>
+
+<div class="mb-3">
+    <button class="btn btn-success me-2" (click)="exportExcel()">
+        Export Excel
+    </button>
+
+    <button class="btn btn-danger" (click)="exportPDF()">
+        Export PDF
+    </button>
+</div>
+
+<table class="table table-bordered mt-3">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Customer ID</th>
+            <th>Customer Last Name</th>
+            <th>Format</th>
+            <th>Genre</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr *ngFor="let record of records" [style.backgroundColor]="getGenreColor(record.genre)">
+            <td>{{ record.id }}</td>
+            <td>{{ record.customerId }}</td>
+            <td>{{ record.customerLastName }}</td>
+            <td>{{ record.format }}</td>
+            <td>{{ record.genre }}</td>
+            <td>
+                <button class="btn btn-info btn-sm me-1" [routerLink]="['/records', record.id]">
+                    View
+                </button>
+
+                <button class="btn btn-warning btn-sm me-1" *ngIf="auth.isAdmin()"
+                    [routerLink]="['/records', record.id, 'edit']">
+                    Update
+                </button>
+
+                <button class="btn btn-danger btn-sm" *ngIf="auth.isAdmin()" (click)="deleteRecord(record.id)">
+                    Delete
+                </button>
+            </td>
+        </tr>
+    </tbody>
+</table>
